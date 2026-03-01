@@ -1,0 +1,39 @@
+#include "Motor.h"
+
+
+
+void MOTOR_Init(void){
+HAL_TIM_PWM_Start(&htim1,TIM_CHANNEL_1);
+HAL_TIM_PWM_Start(&htim1,TIM_CHANNEL_2);
+}
+void Motor1_SetSpeed(int8_t Speed){
+	if(Speed>=0){
+	
+		HAL_GPIO_WritePin(MOTOR1_IN1_GPIO_Port,MOTOR1_IN1_Pin,GPIO_PIN_SET);
+		HAL_GPIO_WritePin(MOTOR1_IN2_GPIO_Port,MOTOR1_IN2_Pin,GPIO_PIN_RESET);
+		__HAL_TIM_SET_COMPARE(&htim1,TIM_CHANNEL_1,Speed);
+	}
+	else{
+		HAL_GPIO_WritePin(MOTOR1_IN1_GPIO_Port,MOTOR1_IN1_Pin,GPIO_PIN_RESET);
+		HAL_GPIO_WritePin(MOTOR1_IN2_GPIO_Port,MOTOR1_IN2_Pin,GPIO_PIN_SET);
+		__HAL_TIM_SET_COMPARE(&htim1,TIM_CHANNEL_1,-Speed);
+	
+	}
+
+}
+
+void Motor2_SetSpeed(int8_t Speed){
+	
+	if(Speed>=0){
+		HAL_GPIO_WritePin(MOTOR2_IN1_GPIO_Port,MOTOR2_IN1_Pin,GPIO_PIN_SET);
+		HAL_GPIO_WritePin(MOTOR2_IN2_GPIO_Port,MOTOR2_IN2_Pin,GPIO_PIN_RESET);
+		__HAL_TIM_SET_COMPARE(&htim1,TIM_CHANNEL_2,Speed);
+	}
+	else{
+	HAL_GPIO_WritePin(MOTOR2_IN1_GPIO_Port,MOTOR2_IN1_Pin,GPIO_PIN_RESET);
+		HAL_GPIO_WritePin(MOTOR2_IN2_GPIO_Port,MOTOR2_IN2_Pin,GPIO_PIN_SET);
+		__HAL_TIM_SET_COMPARE(&htim1,TIM_CHANNEL_2,-Speed);
+	
+	}
+}
+

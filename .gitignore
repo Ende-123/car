@@ -1,0 +1,27 @@
+# Keil 编译生成的临时文件和文件夹
+Objects/
+Listings/
+*.o
+*.d
+*.crf
+*.lnp
+*.axf
+*.hex
+*.elf
+*.bin
+
+# Keil 用户界面配置（每个人的布局不一样，不用提交）
+*.uvguix*
+*.uvgui*
+
+# Keil 其他临时文件
+*.tra
+*.log
+*.bak
+*.dep
+
+# 通用临时文件
+*.swp
+*.swo
+*~
+.DS_Store
